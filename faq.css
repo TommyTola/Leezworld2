@@ -1,0 +1,68 @@
+ body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, rgb(255, 140, 0) 0%, rgb(237, 84, 1) 100%);
+          /* very dark background like your screenshot */
+      color: #fff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .faq-container {
+      max-width: 900px;           /* adjust as needed */
+      margin: 40px auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2.2em;
+      color: #fff;
+    }
+
+    .accordion {
+      background:#333;           /* black/dark bars */
+      color: white;
+      cursor: pointer;
+      padding: 22px 25px;         /* thicker/taller bars like your image */
+      width: 100%;
+      border: none;
+      text-align: left;
+      outline: none;
+      font-size: 1.1em;
+      font-weight: bold;
+      transition: background 0.3s;
+      margin-bottom: 1px;         /* thin dark line/gap between questions */
+    }
+
+    .accordion:hover {
+      background: #222;           /* subtle hover effect */
+    }
+
+    .accordion.active {
+      background: #222;
+    }
+
+    .panel {
+      padding: 0 25px;
+      background: #111;           /* slightly lighter dark for answers area */
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out, padding 0.3s ease-out;
+    }
+
+    .panel.show {
+      padding: 20px 25px;         /* padding appears when open */
+    }
+
+    .panel p {
+      margin: 0;
+      padding: 10px 0;
+      line-height: 1.6;
+      color: #ddd;                /* light gray text for readability */
+    }
+
+    /* Optional: add bottom border to last item if you want */
+    .accordion:last-child {
+      margin-bottom: 0;
+    }
+ 

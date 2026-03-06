@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Successful - Leez</title>
+
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sticky-header">
+    <header>
+      <div class="main-header">
+        <div class="header-left">
+          <a href="index.html" class="konga-logo">Leez</a>
+        </div>
+        <div class="header-right">
+          <a href="index.html" class="login-btn"><i class="fa-solid fa-house"></i> Home</a>
+          <div class="cart-btn">
+            <i class="fa-solid fa-cart-shopping"></i> My Cart <span class="cart-count">0</span>
+          </div>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main class="success-wrap" id="successPage">
+    <div class="success-card">
+      <div class="success-icon">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+
+      <h1>Order placed successfully</h1>
+      <p class="success-sub">Thank you for shopping on Leez. Your order has been recorded.</p>
+
+      <div class="success-meta">
+        <div><span>Order ID</span><b id="successOrderId">-</b></div>
+        <div><span>Status</span><b id="successStatus">-</b></div>
+        <div><span>Total</span><b id="successTotal">-</b></div>
+      </div>
+
+      <div class="success-actions">
+        <a class="btn primary" href="orders.html"><i class="fa-solid fa-box-open"></i> View Orders</a>
+        <a class="btn" href="index.html"><i class="fa-solid fa-bag-shopping"></i> Continue shopping</a>
+      </div>
+
+      <div class="success-mini" id="successItems"></div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="script.js"></script>
+</body>
+</html>

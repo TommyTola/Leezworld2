@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Category - Leez</title>
+
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- HEADER (same style as index) -->
+  <div class="sticky-header">
+    <header>
+      <div class="top-bar">
+        <a href="#"><img src="images/Screenshot 2026-02-17 232032.png" class="top-icon" alt=""></a>
+        <a href="#"><img src="images/gcp-fast_b_can_you_recreate_thi.jpeg" class="top-icon" alt=""></a>
+        <a href="#"><img src="images/corporate leex.png" class="top-icon" alt=""></a>
+        <a href="#"><img src="images/health.jpeg" class="top-icon iconhealth" alt=""></a>
+        <a href="#"><img src="images/logistics.png" class="top-icon" alt=""></a>
+        <a href="#"><img src="images/groceries.png" class="top-icon" alt=""></a>
+        <a href="#"><img src="images/tv (2).png" class="top-icon iconnow" alt=""></a>
+        <a href="#"><img src="images/now2.jpeg" class="top-icon icontv" alt=""></a>
+      </div>
+
+      <div class="main-header">
+        <div class="header-left">
+          <a href="index.html" class="konga-logo">Leez</a>
+          <a href="#" class="store-locator"><i class="fa-solid fa-location-dot"></i> Store Locator</a>
+        </div>
+
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Search for products, brands and categories..." />
+          <button class="search-btn" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+
+        <div class="header-right">
+          <a href="login.html" class="login-btn"><i class="fa-regular fa-user"></i> Login / Signup</a>
+          <div class="cart-btn">
+            <i class="fa-solid fa-cart-shopping"></i> My Cart <span class="cart-count">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <div class="all-categories"><i class="fa-solid fa-bars"></i> All Categories</div>
+        <ul class="nav-links">
+          <li>Computers and Accessories</li>
+          <li>Phones and Tablets</li>
+          <li>Electronics</li>
+          <li>Leez Fashion</li>
+          <li>Home and Kitchen</li>
+          <li>Baby, Kids and Toys</li>
+          <li>Beauty, Health & Personal Care</li>
+        </ul>
+      </div>
+    </header>
+  </div>
+
+  <!-- CATEGORY PAGE -->
+  <main class="category-page-wrap reveal active">
+
+    <div class="category-breadcrumb">
+      <a href="index.html">Home</a>
+      <span>/</span>
+      <span id="categoryPageTitle">All Categories</span>
+    </div>
+
+    <div class="category-layout">
+      <!-- LEFT SIDEBAR -->
+      <aside class="category-sidebar">
+        <h3>Categories</h3>
+        <div class="category-list" id="categoryList"></div>
+      </aside>
+
+      <!-- RIGHT CONTENT -->
+      <section class="category-content">
+        <div class="category-toolbar">
+          <div>
+            <h2 id="categoryHeading">All Categories</h2>
+            <div class="category-count" id="categoryCount">0 items</div>
+          </div>
+
+          <div class="category-sort">
+            <label for="sortSelect">Sort:</label>
+            <select id="sortSelect">
+  <option value="default">Recommended</option>
+  <option value="priceLow">Price: Low to High</option>
+  <option value="priceHigh">Price: High to Low</option>
+  <option value="discount">Best Discount</option>
+</select>
+          </div>
+        </div>
+
+        
+        <div class="deals-container" id="categoryGrid"></div>
+
+        <div class="category-pagination" id="pagination"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+  fetch("footer.html")
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById("site-footer").innerHTML = html;
+    });
+</script>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Profile - Leez</title>
+
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- EmailJS -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+  <style>
+    :root{
+      --p:#ed5401;
+      --bg:#f4f6f8;
+      --text:#111;
+      --muted:#666;
+      --card:#fff;
+      --line:#eee;
+      --shadow:0 10px 28px rgba(0,0,0,.08);
+    }
+    body{ background:var(--bg); }
+
+    /* Page container */
+    .profile-wrap{
+      width: 90%;
+      max-width: 900px;
+      margin: 24px auto 60px auto;
+      animation: pageIn .35s ease both;
+    }
+    @keyframes pageIn{
+      from{ opacity:0; transform: translateY(10px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    .crumb{
+      font-size: 13px;
+      color: var(--muted);
+      margin: 10px 0 14px 0;
+      display:flex; gap:8px; align-items:center;
+    }
+    .crumb a{ color:#333; }
+    .crumb a:hover{ text-decoration: underline; }
+
+    /* Cards */
+    .card{
+      background: var(--card);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(0,0,0,0.03);
+      animation: cardIn .35s ease both;
+    }
+    @keyframes cardIn{
+      from{ opacity:0; transform: translateY(10px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    /* Profile header card */
+    .profile-head{
+      display:flex;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .head-left{ display:flex; gap:14px; align-items:center; }
+    .avatar{
+      width: 56px; height:56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #ff8c00, #ed5401);
+      color:#fff;
+      display:grid;
+      place-items:center;
+      font-weight: 900;
+      font-size: 18px;
+      box-shadow: 0 10px 22px rgba(237,84,1,.25);
+      flex-shrink: 0;
+    }
+
+    .avatar i{
+     font-size: 20px;
+    }
+    .head-meta h2{
+      margin:0;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .head-meta .email{
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap: wrap;
+    }
+    .pill{
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(237,84,1,.10);
+      color: var(--p);
+      font-weight: 900;
+      border: 1px solid rgba(237,84,1,.18);
+    }
+
+    /* Buttons */
+    .btn-row{ display:flex; gap:10px; flex-wrap: wrap; justify-content:flex-end; }
+    .btn{
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid #ddd;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 13px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      border-color: var(--p);
+      box-shadow: 0 10px 18px rgba(237,84,1,.12);
+    }
+    .btn.primary{
+      background: var(--p);
+      color:#fff;
+      border-color: var(--p);
+      box-shadow: 0 14px 28px rgba(237,84,1,.20);
+    }
+    .btn.primary:hover{ box-shadow: 0 16px 32px rgba(237,84,1,.24); }
+
+    .btn.danger{
+      background: #fff;
+      border-color: rgba(176,0,32,.35);
+      color: #b00020;
+    }
+    .btn.danger:hover{ border-color:#b00020; box-shadow: 0 10px 18px rgba(176,0,32,.12); }
+
+    /* Key/Value rows */
+    .kv{
+      display:flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .kv:last-child{ border-bottom:none; }
+    .k{ color: var(--muted); }
+    .v{ font-weight: 900; color: var(--text); text-align:right; }
+
+    /* Inputs */
+    .field{ margin-top: 10px; }
+    .label{ font-size: 12px; color: var(--muted); font-weight: 800; margin-bottom: 6px; }
+    .inp-wrap{ position: relative; }
+    .inp{
+      width:100%;
+      height: 44px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 0 42px 0 12px;
+      outline:none;
+      transition: border-color .2s, box-shadow .2s;
+      font-weight: 700;
+    }
+    .inp:focus{
+      border-color: var(--p);
+      box-shadow: 0 0 0 4px rgba(237,84,1,.12);
+    }
+    .eye{
+      position:absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border:none;
+      background: transparent;
+      cursor:pointer;
+      color:#777;
+      font-size: 14px;
+      padding: 6px;
+    }
+
+    .two{ display:grid; grid-template-columns:1fr 1fr; gap: 10px; }
+    @media (max-width: 700px){ .two{ grid-template-columns:1fr; } }
+
+    /* Strength bar */
+    .strength{
+      margin-top: 8px;
+      height: 8px;
+      background: #eee;
+      border-radius: 999px;
+      overflow:hidden;
+    }
+    .strength > div{
+      height:100%;
+      width:0%;
+      background: #999;
+      transition: width .2s ease, background .2s ease;
+    }
+    .strength-label{
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    /* OTP box */
+    #otpBox{ display:none; margin-top: 12px; padding-top: 12px; border-top:1px dashed #e6e6e6; }
+    .otp-row{ display:flex; gap:10px; align-items:center; }
+    .otp-row .inp{ flex: 1; text-align:center; letter-spacing: 6px; font-weight: 900; }
+    .hint{ margin-top:8px; font-size:12px; color: var(--muted); }
+
+    /* Toast */
+    .toast-stack{
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 999999;
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast{
+      width: 340px;
+      max-width: calc(100vw - 32px);
+      background: #111;
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 12px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+      animation: toastIn .22s ease both;
+      overflow:hidden;
+      border-left: 4px solid rgba(255,255,255,.25);
+    }
+    .toast.ok{ border-left-color: #18b26b; }
+    .toast.err{ border-left-color: #b00020; }
+    @keyframes toastIn{
+      from{ opacity:0; transform: translateY(10px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+    .toast-top{ display:flex; justify-content: space-between; gap: 10px; }
+    .toast-title{ font-weight: 900; font-size: 13px; margin-bottom: 2px; }
+    .toast-msg{ font-size: 12.5px; color: rgba(255,255,255,.85); line-height:1.35; }
+    .toast-x{ border:none; background:transparent; color:rgba(255,255,255,.85); cursor:pointer; font-size:18px; padding:0 6px; }
+  </style>
+</head>
+<body>
+
+  <!-- Your normal site cart count will update via script.js -->
+  <div class="sticky-header">
+    <div class="main-header">
+      <div class="header-left">
+        <a href="index.html" class="konga-logo">Leez</a>
+      </div>
+      <div class="header-right">
+        <a href="index.html" class="login-btn"><i class="fa-solid fa-house"></i> Home</a>
+        <div class="cart-btn"><i class="fa-solid fa-cart-shopping"></i> My Cart <span class="cart-count">0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-wrap">
+    <div class="crumb"><a href="index.html">Home</a> <span>/</span> <span><b>My Profile</b></span></div>
+
+    <!-- Profile header -->
+    <div class="card">
+      <div class="profile-head">
+        <div class="head-left">
+          <div class="avatar" id="avatar"><i class="fa-regular fa-user"></i></div>
+          <div class="head-meta">
+            <h2 id="pName">-</h2>
+            <div class="email">
+              <span id="pEmail">-</span>
+              <span class="pill" id="loginPill">Logged in</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="copyEmailBtn"><i class="fa-regular fa-copy"></i> Copy email</button>
+          <button class="btn" id="editNameBtn"><i class="fa-regular fa-pen-to-square"></i> Edit name</button>
+          <button class="btn danger" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+      </div>
+
+      <!-- Edit name row (hidden until button is clicked) -->
+      <div id="editNameBox" style="display:none; margin-top:12px;">
+        <div class="two">
+          <div class="field">
+            <div class="label">New username</div>
+            <input class="inp" id="newName" placeholder="Enter new username"/>
+          </div>
+          <div class="field" style="display:flex; align-items:end;">
+            <button class="btn primary" id="saveNameBtn" style="width:100%; justify-content:center;">
+              <i class="fa-solid fa-check"></i> Save name
+            </button>
+          </div>
+        </div>
+        <div class="hint">This updates your stored profile (localStorage) and your current session.</div>
+      </div>
+    </div>
+
+    <!-- Account info -->
+    <div class="card">
+      <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:900; color:#222;">Account Information</h3>
+      <div class="kv"><span class="k">Username</span><span class="v" id="infoName">-</span></div>
+      <div class="kv"><span class="k">Email</span><span class="v" id="infoEmail">-</span></div>
+      <div class="kv"><span class="k">Account created</span><span class="v" id="infoCreated">-</span></div>
+      <div class="kv"><span class="k">Last login</span><span class="v" id="infoLastLogin">-</span></div>
+    </div>
+
+    <!-- Security: Change password with Old password + OTP -->
+    <div class="card">
+      <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:900; color:#222;">Security</h3>
+      <div class="hint" style="margin-top:2px;">
+        To change password: enter <b>Old password</b>, choose a new password, then confirm with <b>OTP sent to your email</b>.
+      </div>
+
+      <div class="field">
+        <div class="label">Old password</div>
+        <div class="inp-wrap">
+          <input class="inp" id="oldPass" type="password" placeholder="Old password"/>
+          <button class="eye" type="button" data-toggle="oldPass"><i class="fa-regular fa-eye"></i></button>
+        </div>
+      </div>
+
+      <div class="two">
+        <div class="field">
+          <div class="label">New password</div>
+          <div class="inp-wrap">
+            <input class="inp" id="newPass" type="password" placeholder="New password"/>
+            <button class="eye" type="button" data-toggle="newPass"><i class="fa-regular fa-eye"></i></button>
+          </div>
+
+          <div class="strength"><div id="strengthBar"></div></div>
+          <div class="strength-label" id="strengthLabel">Strength: -</div>
+        </div>
+
+        <div class="field">
+          <div class="label">Confirm new password</div>
+          <div class="inp-wrap">
+            <input class="inp" id="confirmPass" type="password" placeholder="Confirm password"/>
+            <button class="eye" type="button" data-toggle="confirmPass"><i class="fa-regular fa-eye"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;">
+        <button class="btn primary" id="sendOtpBtn"><i class="fa-regular fa-envelope"></i> Send OTP</button>
+        <button class="btn" id="resetFieldsBtn"><i class="fa-solid fa-rotate-left"></i> Clear fields</button>
+        <span class="pill" id="otpTimer" style="display:none;"></span>
+      </div>
+
+      <div id="otpBox">
+        <div class="otp-row">
+          <input class="inp" id="otpInput" type="number" placeholder="OTP"/>
+          <button class="btn primary" id="verifyBtn"><i class="fa-solid fa-shield-check"></i> Verify & Change</button>
+        </div>
+        <div class="hint">Tip: OTP expires when you refresh the page.</div>
+      </div>
+    </div>
+
+    <!-- Small “Danger zone” -->
+    <div class="card">
+      <h3 style="margin:0 0 8px 0; font-size:15px; font-weight:900; color:#222;">Danger Zone</h3>
+      <div class="hint">This is optional. Use carefully.</div>
+      <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn danger" id="deleteAccountBtn"><i class="fa-solid fa-trash"></i> Delete account</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script>
+    // EmailJS keys (same as your login.html)
+    const PUBLIC_KEY = "r6MNHzYWMsVxLSPCt";
+    const SERVICE_ID = "service_92i8tdx";
+    const TEMPLATE_ID = "template_dxvj9u9";
+    emailjs.init(PUBLIC_KEY);
+
+    // Must be logged in
+    const currentUser = JSON.parse(localStorage.getItem("leez_user") || "null");
+    if (!currentUser) window.location.href = "login.html";
+
+    // --- Toast ---
+    function toast(title, message, type="ok"){
+      const stack = document.getElementById("toastStack");
+      const el = document.createElement("div");
+      el.className = "toast " + (type === "err" ? "err" : "ok");
+      el.innerHTML = `
+        <div class="toast-top">
+          <div>
+            <div class="toast-title">${title}</div>
+            <div class="toast-msg">${message || ""}</div>
+          </div>
+          <button class="toast-x" aria-label="Close">×</button>
+        </div>
+      `;
+      stack.appendChild(el);
+      el.querySelector(".toast-x").onclick = () => el.remove();
+      setTimeout(() => { el.style.opacity = "0"; el.style.transform = "translateY(10px)"; setTimeout(()=>el.remove(),180); }, 2800);
+    }
+
+    // --- Fill UI ---
+    function initials(name){
+      const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+      const a = (parts[0]?.[0] || "L").toUpperCase();
+      const b = (parts[1]?.[0] || "Z").toUpperCase();
+      return a + b;
+    }
+
+    document.getElementById("avatar").innerHTML = '<i class="fa-regular fa-user"></i>';
+    document.getElementById("pName").textContent = currentUser.username || "-";
+    document.getElementById("pEmail").textContent = currentUser.email || "-";
+    document.getElementById("infoName").textContent = currentUser.username || "-";
+    document.getElementById("infoEmail").textContent = currentUser.email || "-";
+
+    function fmtDate(iso){
+      if (!iso) return "-";
+      const d = new Date(iso);
+      return d.toLocaleString();
+    }
+    document.getElementById("infoCreated").textContent = fmtDate(currentUser.createdAt);
+    document.getElementById("infoLastLogin").textContent = fmtDate(currentUser.lastLoginAt);
+
+   // --- Copy email ---
+  document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+  try{
+    await navigator.clipboard.writeText(currentUser.email);
+    toast("Copied", "Email copied to clipboard");
+  }catch(e){
+    toast("Copy failed", "Your browser blocked clipboard access", "err");
+  }
+  });
+
+    // --- Edit username ---
+    const editBox = document.getElementById("editNameBox");
+    document.getElementById("editNameBtn").addEventListener("click", () => {
+      editBox.style.display = (editBox.style.display === "none") ? "block" : "none";
+      document.getElementById("newName").value = currentUser.username || "";
+    });
+
+    document.getElementById("saveNameBtn").addEventListener("click", () => {
+      const newName = document.getElementById("newName").value.trim();
+      if (!newName) return toast("Name", "Enter a valid username", "err");
+
+      const updated = { ...currentUser, username: newName };
+
+      // update DB record + session
+      localStorage.setItem(updated.email, JSON.stringify(updated));
+      localStorage.setItem("leez_user", JSON.stringify(updated));
+
+      // update UI
+      document.getElementById("avatar").textContent = initials(newName);
+      document.getElementById("pName").textContent = newName;
+      document.getElementById("infoName").textContent = newName;
+
+      toast("Updated", "Username updated successfully");
+    });
+
+    // --- Logout (simple, you can keep your modal if you already added it) ---
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("leez_user");
+      window.location.href = "login.html";
+    });
+
+    // --- Password strength ---
+    function strength(p){
+      let s = 0;
+      if (p.length >= 8) s++;
+      if (/[A-Z]/.test(p)) s++;
+      if (/[0-9]/.test(p)) s++;
+      if (/[^A-Za-z0-9]/.test(p)) s++;
+      return s; // 0..4
+    }
+    function updateStrengthUI(){
+      const p = document.getElementById("newPass").value;
+      const s = strength(p);
+      const bar = document.getElementById("strengthBar");
+      const label = document.getElementById("strengthLabel");
+
+      const pct = [0, 25, 50, 75, 100][s];
+      bar.style.width = pct + "%";
+
+      const color = s <= 1 ? "#b00020" : s === 2 ? "#ff9800" : s === 3 ? "#18b26b" : "#0f7a2a";
+      bar.style.background = color;
+
+      const txt = s <= 1 ? "Weak" : s === 2 ? "Okay" : s === 3 ? "Strong" : "Very Strong";
+      label.textContent = "Strength: " + (p ? txt : "-");
+    }
+    document.getElementById("newPass").addEventListener("input", updateStrengthUI);
+
+    // show/hide password
+    document.querySelectorAll("[data-toggle]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-toggle");
+        const input = document.getElementById(id);
+        input.type = (input.type === "password") ? "text" : "password";
+      });
+    });
+
+    // --- OTP password change ---
+    let generatedOTP = null;
+    let otpCooldown = 0;
+    let otpInterval = null;
+
+    function startOtpCooldown(seconds){
+      otpCooldown = seconds;
+      const pill = document.getElementById("otpTimer");
+      pill.style.display = "inline-flex";
+      pill.textContent = `Resend in ${otpCooldown}s`;
+
+      clearInterval(otpInterval);
+      otpInterval = setInterval(() => {
+        otpCooldown--;
+        pill.textContent = `Resend in ${otpCooldown}s`;
+        if (otpCooldown <= 0){
+          clearInterval(otpInterval);
+          pill.style.display = "none";
+          document.getElementById("sendOtpBtn").disabled = false;
+          document.getElementById("sendOtpBtn").innerHTML = `<i class="fa-regular fa-envelope"></i> Send OTP`;
+        }
+      }, 1000);
+    }
+
+    document.getElementById("sendOtpBtn").addEventListener("click", async () => {
+      const oldPass = document.getElementById("oldPass").value.trim();
+      const newPass = document.getElementById("newPass").value.trim();
+      const confirmPass = document.getElementById("confirmPass").value.trim();
+
+      if (!oldPass || !newPass || !confirmPass) return toast("Change Password", "Fill all fields first.", "err");
+      if (newPass !== confirmPass) return toast("Change Password", "New password does not match confirm password.", "err");
+      if (oldPass !== currentUser.password) return toast("Change Password", "Old password is incorrect.", "err");
+
+      // Strong password minimum
+      if (strength(newPass) < 2) return toast("Change Password", "Choose a stronger password.", "err");
+
+      generatedOTP = Math.floor(1000 + Math.random() * 9000);
+
+      const btn = document.getElementById("sendOtpBtn");
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Sending...`;
+
+      try{
+        await emailjs.send(SERVICE_ID, TEMPLATE_ID, {
+          to_name: currentUser.username,
+          email: currentUser.email,
+          passcode: generatedOTP
+        });
+
+        
+        btn.innerHTML = `<i class="fa-solid fa-check"></i> OTP Sent`;
+
+        document.getElementById("otpBox").style.display = "block";
+        toast("OTP sent", "Check your email and enter the code.");
+        startOtpCooldown(45);
+      }catch(e){
+        console.log(e);
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fa-regular fa-envelope"></i> Send OTP`;
+        toast("OTP failed", "Email sending failed. Check EmailJS.", "err");
+      }
+    });
+
+    document.getElementById("verifyBtn").addEventListener("click", () => {
+      const otp = document.getElementById("otpInput").value.trim();
+      const newPass = document.getElementById("newPass").value.trim();
+
+      if (!generatedOTP) return toast("Verify OTP", "Request OTP first.", "err");
+      if (parseInt(otp) !== generatedOTP) return toast("Verify OTP", "Wrong OTP.", "err");
+
+      const updated = { ...currentUser, password: newPass };
+
+      localStorage.setItem(updated.email, JSON.stringify(updated));
+      localStorage.setItem("leez_user", JSON.stringify(updated));
+
+      toast("Success", "Password changed successfully.");
+
+      // Reset
+      document.getElementById("oldPass").value = "";
+      document.getElementById("newPass").value = "";
+      document.getElementById("confirmPass").value = "";
+      document.getElementById("otpInput").value = "";
+      document.getElementById("otpBox").style.display = "none";
+      generatedOTP = null;
+
+      updateStrengthUI();
+    });
+
+    document.getElementById("resetFieldsBtn").addEventListener("click", () => {
+      ["oldPass","newPass","confirmPass","otpInput"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      document.getElementById("otpBox").style.display = "none";
+      generatedOTP = null;
+      updateStrengthUI();
+      toast("Cleared", "Fields cleared.");
+    });
+
+    // --- Delete account (optional) ---
+    document.getElementById("deleteAccountBtn").addEventListener("click", () => {
+      // minimal confirmation (you can replace with your custom modal later)
+      const ok = confirm("Delete account? This removes your saved user from this browser.");
+      if (!ok) return;
+
+      localStorage.removeItem(currentUser.email); // remove record
+      localStorage.removeItem("leez_user");       // logout
+      toast("Deleted", "Account removed.", "ok");
+      setTimeout(() => window.location.href = "login.html", 800);
+    });
+
+    fetch("footer.html")
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById("site-footer").innerHTML = html;
+    });
+  </script>
+
+  <script src="script.js"></script>
+
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Leez</title>
+    <!-- Use home.css for the header and product.css for the details -->
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="product.css">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ================= FULL HEADER (COPIED FROM INDEX) ================= -->
+    <header>
+        <!-- 1. TOP ICONS BAR -->
+        <div class="top-bar">
+            <a href="#"><img src="images/Screenshot 2026-02-17 232032.png" alt="Travel" class="top-icon"></a>
+            <a href="#"><img src="images/gcp-fast_b_can_you_recreate_thi.jpeg" alt="LeezPay" class="top-icon"></a>
+            <a href="#"><img src="images/corporate leex.png" alt="Corporate" class="top-icon"></a>
+            <a href="#"><img src="images/health.jpeg" alt="Health" class="top-icon iconhealth"></a>
+            <a href="#"><img src="images/logistics.png" alt="Logistics" class="top-icon"></a>
+            <a href="#"><img src="images/groceries.png" alt="Groceries" class="top-icon"></a>
+            <a href="#"><img src="images/tv (2).png" alt="LeezTV" class="top-icon icontv"></a>
+            <a href="#"><img src="images/now2.jpeg" alt="LeezNow" class="top-icon iconnow"></a>
+        </div>
+
+        <!-- 2. MAIN HEADER (Pink/Orange) -->
+        <div class="main-header">
+            <div class="header-left">
+                <!-- Linked to index.html so it goes HOME -->
+                <a href="index.html" class="konga-logo">Leez</a>
+                <a href="#" class="store-locator">Store Locator</a>
+            </div>
+
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Search for products, brands and categories...">
+                <button class="search-btn">
+                    <div class="search-icon"></div>
+                </button>
+            </div>
+
+            <div class="header-right">
+                <a href="login.html" class="login-btn">Login / Signup</a>
+                <div class="cart-btn">
+                    <span style="font-size:18px">🛒</span> My Cart <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. NAV BAR (Maroon) -->
+        <div class="nav-bar">
+            <div class="all-categories">☰ All Categories</div>
+            <ul class="nav-links">
+                <li>Computers and Accessories</li>
+                <li>Phones and Tablets</li>
+                <li>Electronics</li>
+                <li>Leez Fashion</li>
+                <li>Home and Kitchen</li>
+                <li>Baby, Kids and Toys</li>
+                <li>Beauty, Health & Personal Care</li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ================= PRODUCT DETAILS (INSANE LAYOUT) ================= -->
+
+    <div class="breadcrumb slide-in-top">
+  <a href="index.html"><i class="fas fa-home"></i> Home</a>
+  <i class="fas fa-chevron-right"></i>
+  <span id="bread-category" class="active-crumb">Category</span>
+</div>
+
+    <!-- MAIN PRODUCT CONTAINER -->
+    <div class="product-detail-container">
+        
+        <!-- LEFT: IMAGES (3D Tilt Effect) -->
+        <div class="detail-left slide-in-left">
+            <div class="image-wrapper">
+                <span class="zoom-hint"><i class="fas fa-search-plus"></i> Hover to Zoom</span>
+                <img id="main-image" src="" alt="Product Image">
+            </div>
+            <div class="thumbnail-row" id="thumbnail-container">
+                <!-- JS injects thumbs here -->
+            </div>
+        </div>
+
+        <!-- RIGHT: INFO (Slide in from Right) -->
+        <div class="detail-right slide-in-right">
+            <div class="product-header">
+                <h1 id="detail-title">Loading Product...</h1>
+                <div class="rating-badge">
+                    <i class="fas fa-star"></i> 4.8 (120 Reviews)
+                </div>
+            </div>
+
+            <div class="detail-brand" id="detail-brand">Brand: Loading...</div>
+            
+            <div class="price-card pop-in">
+                <div class="price-row">
+                    <div class="detail-price" id="detail-price"></div>
+                    <div class="discount-tag" id="detail-save"></div>
+                </div>
+                <div class="detail-old-price" id="detail-old-price"></div>
+            </div>
+
+            <!-- QUANTITY SELECTOR -->
+            <div class="quantity-section">
+                <span>Quantity:</span>
+                <div class="qty-control">
+                    <button onclick="changeQty(-1)">-</button>
+                    <input type="text" id="qty-input" value="1" readonly>
+                    <button onclick="changeQty(1)">+</button>
+                </div>
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="action-buttons">
+                <button class="add-to-cart-btn pulse-btn" onclick="alert('Added to cart!')">
+                    <i class="fas fa-shopping-cart"></i> ADD TO CART
+                </button>
+                <button class="buy-now-btn">
+                    <i class="fas fa-bolt"></i> BUY NOW
+                </button>
+            </div>
+
+            <!-- DELIVERY INFO -->
+            <div class="delivery-info">
+                <div class="info-item">
+                    <i class="fas fa-truck-fast"></i>
+                    <div>
+                        <strong>Free Delivery</strong>
+                        <p>For orders over ₦50,000</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <strong>Secure Payment</strong>
+                        <p>100% protected transactions</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="description-box">
+                <h3><i class="fas fa-align-left"></i> Description</h3>
+                <p id="detail-description">Loading description...</p>
+            </div>
+
+            <div class="specs-box">
+                <h3><i class="fas fa-list"></i> Key Specifications</h3>
+                <ul id="specs-list"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <!-- SMALL SCRIPT FOR QUANTITY BUTTONS -->
+    <script>
+        function changeQty(n) {
+            let input = document.getElementById('qty-input');
+            let val = parseInt(input.value);
+            if (val + n >= 1) {
+                input.value = val + n;
+            }
+        }
+
+        fetch("footer.html")
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById("site-footer").innerHTML = html;
+    });
+    </script>
+
+    <div id="site-footer"></div>
+</body>
+</html>

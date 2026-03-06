@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout - Leez</title>
+
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header (top-bar hidden by your CSS already) -->
+  <div class="sticky-header">
+    <header>
+      <div class="main-header">
+        <div class="header-left">
+          <a href="index.html" class="konga-logo">Leez</a>
+          <a href="#" class="store-locator"><i class="fa-solid fa-location-dot"></i> Store Locator</a>
+        </div>
+
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Search for products, brands and categories..." />
+          <button class="search-btn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <div class="header-right">
+          <a href="login.html" class="login-btn"><i class="fa-regular fa-user"></i> Login / Signup</a>
+          <div class="cart-btn">
+            <i class="fa-solid fa-cart-shopping"></i> My Cart <span class="cart-count">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <div class="all-categories"><i class="fa-solid fa-bars"></i> All Categories</div>
+        <ul class="nav-links">
+          <li>Computers and Accessories</li>
+          <li>Phones and Tablets</li>
+          <li>Electronics</li>
+          <li>Leez Fashion</li>
+          <li>Home and Kitchen</li>
+          <li>Baby, Kids and Toys</li>
+          <li>Beauty, Health & Personal Care</li>
+        </ul>
+      </div>
+    </header>
+  </div>
+
+  <main class="checkout-wrap" id="checkoutPage">
+    <div class="checkout-crumb">
+      <a href="index.html">Home</a> <span>/</span>
+      <a href="cart.html">Cart</a> <span>/</span>
+      <b>Checkout</b>
+    </div>
+
+    <div class="checkout-grid">
+      <!-- LEFT: FORM -->
+      <section class="checkout-form">
+        <div class="checkout-card">
+          <h2>Delivery Details</h2>
+
+          <div class="two">
+            <div class="field">
+              <label>Full Name</label>
+              <input id="coName" class="inp" placeholder="e.g. John Doe" />
+            </div>
+            <div class="field">
+              <label>Email (account)</label>
+              <input id="coEmail" class="inp" placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label>Phone Number</label>
+              <input id="coPhone" class="inp" placeholder="e.g. 08012345678" />
+            </div>
+            <div class="field">
+              <label>State</label>
+              <input id="coState" class="inp" placeholder="e.g. Lagos" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Address</label>
+            <input id="coAddress" class="inp" placeholder="House No, Street, Area" />
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label>City</label>
+              <input id="coCity" class="inp" placeholder="e.g. Ikeja" />
+            </div>
+            <div class="field">
+              <label>Delivery Note (optional)</label>
+              <input id="coNote" class="inp" placeholder="Any helpful instruction..." />
+            </div>
+          </div>
+        </div>
+
+        <div class="checkout-card">
+          <h2>Payment Method</h2>
+
+          <div class="pay-grid">
+            <label class="pay-option">
+              <input type="radio" name="pay" value="card" checked />
+              <div>
+                <div class="pay-title">Pay Now (Card)</div>
+                <div class="pay-sub">Mastercard • Verve • Visa</div>
+              </div>
+              <i class="fa-regular fa-credit-card pay-ico"></i>
+            </label>
+
+            <label class="pay-option">
+              <input type="radio" name="pay" value="bnpl" />
+              <div>
+                <div class="pay-title">Buy Now, Pay Later</div>
+                <div class="pay-sub"> BNPL approval</div>
+              </div>
+              <i class="fa-solid fa-hourglass-half pay-ico"></i>
+            </label>
+
+            <label class="pay-option">
+              <input type="radio" name="pay" value="pod" />
+              <div>
+                <div class="pay-title">Pay on Delivery</div>
+                <div class="pay-sub">Cash / POS on arrival</div>
+              </div>
+              <i class="fa-solid fa-truck pay-ico"></i>
+            </label>
+          </div>
+
+          <!-- Card details (mock) -->
+          <div class="card-box" id="cardBox">
+            <div class="two">
+              <div class="field">
+                <label>Name on Card</label>
+                <input id="cardName" class="inp" placeholder="e.g. John Doe" />
+              </div>
+              <div class="field">
+                <label>Card Number</label>
+                <input id="cardNumber" class="inp" placeholder="0000 0000 0000 0000" />
+              </div>
+            </div>
+
+            <div class="two">
+              <div class="field">
+                <label>Expiry</label>
+                <input id="cardExpiry" class="inp" placeholder="MM/YY" />
+              </div>
+              <div class="field">
+                <label>CVV</label>
+                <input id="cardCvv" class="inp" placeholder="123" />
+              </div>
+            </div>
+
+            <div class="hint"></div>
+          </div>
+        </div>
+
+        <div class="checkout-card">
+          <h2>Voucher</h2>
+          <div class="voucher-row">
+            <input id="voucherInput" class="inp" placeholder="Enter voucher code (e.g. LEEZ10)" />
+            <button class="btn" id="applyVoucherBtn" type="button">Apply</button>
+          </div>
+          <div class="hint" id="voucherMsg">Voucher gives 10% off (code: <b>LEEZ10</b>).</div>
+        </div>
+
+        <div class="checkout-card">
+          <label class="terms">
+            <input type="checkbox" id="termsCheck" />
+            <span>I confirm my delivery details are correct.</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- RIGHT: SUMMARY -->
+      <aside class="checkout-summary">
+        <div class="checkout-card sticky">
+          <h2>Order Summary</h2>
+
+          <div id="coItems" class="co-items"></div>
+
+          <div class="sum">
+            <div class="row"><span>Subtotal</span><b id="sumSubtotal">₦0</b></div>
+            <div class="row"><span>Discount</span><b id="sumDiscount">₦0</b></div>
+            <div class="row"><span>Delivery</span><b id="sumDelivery">₦0</b></div>
+            <div class="row total"><span>Total</span><b id="sumTotal">₦0</b></div>
+          </div>
+
+          <button class="btn primary" id="placeOrderBtn" type="button">
+            <i class="fa-solid fa-lock"></i> Place Order 
+          </button>
+
+          <a class="back-link" href="cart.html">← Back to cart</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="script.js"></script>
+</body>
+</html>

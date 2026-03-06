@@ -1,0 +1,148 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    color: #333;
+    line-height: 1.8;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(135deg, #ff6600 0%, #ff8533 100%);
+    color: white;
+    border-radius: 10px;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+}
+
+.last-updated {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.content {
+    background-color: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.policy-section {
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 2px solid #ffe6d5;
+}
+
+.policy-section:last-child {
+    border-bottom: none;
+}
+
+.policy-section h2 {
+    color: #ff6600;
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+    padding-left: 15px;
+    border-left: 4px solid #ff6600;
+}
+
+.policy-section p {
+    margin-bottom: 15px;
+    color: #555;
+    font-size: 1.05rem;
+}
+
+.policy-section ul {
+    margin-left: 40px;
+    margin-bottom: 15px;
+}
+
+.policy-section ul li {
+    margin-bottom: 10px;
+    color: #666;
+    position: relative;
+}
+
+.policy-section ul li::marker {
+    color: #ff6600;
+    font-weight: bold;
+}
+
+.back-to-top-container {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.back-to-top {
+    padding: 15px 40px;
+    background-color: #ff6600;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.back-to-top:hover {
+    background-color: #ff8533;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .content {
+        padding: 25px;
+    }
+
+    .policy-section h2 {
+        font-size: 1.4rem;
+    }
+
+    .policy-section p {
+        font-size: 1rem;
+    }
+
+    .policy-section ul {
+        margin-left: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 30px 15px;
+    }
+
+    header h1 {
+        font-size: 1.6rem;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    .policy-section h2 {
+        font-size: 1.2rem;
+    }
+}

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leez Online Shopping</title>
+
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ================= STICKY HEADER WRAPPER ================= -->
+  <div class="sticky-header">
+    <header>
+      <!-- 1. TOP ICONS BAR -->
+      <div class="top-bar">
+        <a href="#"><img src="images/Screenshot 2026-02-17 232032.png" alt="Travel" class="top-icon"></a>
+        <a href="#"><img src="images/gcp-fast_b_can_you_recreate_thi.jpeg" alt="LeezPay" class="top-icon"></a>
+        <a href="#"><img src="images/corporate leex.png" alt="Corporate" class="top-icon"></a>
+        <a href="#"><img src="images/health.jpeg" alt="Health" class="top-icon iconhealth"></a>
+        <a href="#"><img src="images/logistics.png" alt="Logistics" class="top-icon"></a>
+        <a href="#"><img src="images/groceries.png" alt="Groceries" class="top-icon"></a>
+        <a href="#"><img src="images/tv (2).png" alt="LeezTV" class="top-icon iconnow"></a>
+        <a href="#"><img src="images/now2.jpeg" alt="LeezNow" class="top-icon icontv"></a>
+      </div>
+
+      <!-- 2. MAIN HEADER -->
+      <div class="main-header">
+        <div class="header-left">
+          <a href="index.html" class="konga-logo">Leez</a>
+          
+        </div>
+
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Search for products, brands and categories..." />
+          <button class="search-btn" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+
+        <div class="header-right">
+          <a href="login.html" class="login-btn"><i class="fa-regular fa-user"></i> Login / Signup</a>
+          <div class="cart-btn">
+            <i class="fa-solid fa-cart-shopping"></i> ₦ My Cart <span class="cart-count">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. NAV BAR -->
+      <div class="nav-bar">
+        <div class="all-categories"><i class="fa-solid fa-bars"></i> All Categories</div>
+        <ul class="nav-links">
+          <li>Computers and Accessories</li>
+          <li>Phones and Tablets</li>
+          <li>Electronics</li>
+          <li>Leez Fashion</li>
+          <li>Home and Kitchen</li>
+          <li>Baby, Kids and Toys</li>
+          <li>Beauty, Health & Personal Care</li>
+        </ul>
+      </div>
+    </header>
+  </div>
+  <!-- ================= END HEADER (IMPORTANT!) ================= -->
+
+
+  <!-- ================= HERO SECTION (NOW OUTSIDE HEADER) ================= -->
+  <section class="hero-section reveal">
+    <div class="hero-carousel">
+      <div class="slide fade">
+        <img src="images/Premium Banner 2 (8).png_GLTHdl0yEI (1).webp" alt="Promo 1">
+      </div>
+      <div class="slide fade">
+        <img src="images/samsung.jpg" alt="Promo 2">
+      </div>
+      <div class="slide fade">
+        <img src="images/Premium Banner 2 (10).jpg_ZEg71ij8R.webp" alt="Promo 3">
+      </div>
+
+      <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+      <a class="next" onclick="plusSlides(1)">&#10095;</a>
+
+      <div class="dots-container">
+        <span class="dot" onclick="currentSlide(1)"></span>
+        <span class="dot" onclick="currentSlide(2)"></span>
+        <span class="dot" onclick="currentSlide(3)"></span>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <a href="#" class="grid-item"><img src="images/OIP.webp" alt="Up to 60% Off"></a>
+      <a href="#" class="grid-item"><img src="images/access 1.png_7dkylGkwx.webp" alt="Access Promo"></a>
+      <a href="#" class="grid-item"><img src="images/samsunggif.gif" alt="Earbuds"></a>
+      <a href="#" class="grid-item"><img src="images/ASUS Brand.gif_ZY7uxvzPf.gif" alt="Laptop Promo"></a>
+    </div>
+  </section>
+
+  <!-- ================= TODAY'S DEALS ================= -->
+  <section class="deals-section reveal">
+    <div class="deals-header">
+      <div class="header-title-group">
+        <h2><i class="fa-solid fa-fire"></i> Today's Deals</h2>
+      </div>
+      
+    </div>
+
+    <div class="deals-container" id="product-container"></div>
+  </section>
+
+  <!-- ================= SPONSORED PRODUCTS ================= -->
+  <section class="sponsored-section reveal">
+    <div class="sponsored-header">
+      <h2><i class="fa-solid fa-star"></i> Sponsored Products</h2>
+    </div>
+
+    <div class="sponsored-track" id="sponsored-track"></div>
+
+    <div class="controls-container">
+      <button class="arrow-btn" id="spon-prev" aria-label="Scroll left">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <input type="range" min="0" max="100" value="0" class="custom-scrollbar" id="scroll-range" />
+
+      <button class="arrow-btn" id="spon-next" aria-label="Scroll right">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+  </section>
+
+      <!-- ================= RECOMMENDED SECTION (Split Layout + Slider) ================= -->
+  <section class="recommended-section reveal">
+    <!-- This div makes them sit Side-by-Side -->
+    <div class="rec-layout">
+        
+        <!-- LEFT: Google Pixel Banner -->
+        <div class="rec-banner">
+            <a href="#">
+                <!-- I put a Google Pixel placeholder here. Change URL if needed -->
+                <img src="images/googlepix.png" alt="Google Pixel Promo" class="banner-img">
+            </a>
+        </div>
+
+        <!-- RIGHT: Product Slider -->
+        <div class="rec-content">
+            <div class="rec-header">
+                <h3>Recommended for you</h3>
+                <p>Inspired by your shopping history</p>
+            </div>
+            
+            <!-- Slider Wrapper -->
+                        <!-- Slider Wrapper -->
+            <div class="rec-scroll-wrapper" style="position: relative;">
+                
+                <!-- 1. LEFT ARROW (New!) -->
+                <button class="rec-arrow rec-arrow-left" id="rec-prev-btn">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <!-- 2. The Products Track -->
+                <div class="rec-track" id="recommended-track"></div>
+                
+                <!-- 3. RIGHT ARROW -->
+                <button class="rec-arrow rec-arrow-right" id="rec-next-btn">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+  </section>
+
+
+<!-- ================= OSCAR NOMINATED FILMS SECTION ================= -->
+<section class="oscar-section reveal">
+  <div class="oscar-container">
+
+    <!-- LEFT PANEL -->
+    <div class="oscar-sidebar">
+      <h2>See this year’s Oscar-nominated films</h2>
+      <a href="#" class="shop-all-btn">Shop all</a>
+    </div>
+
+    <!-- RIGHT PANEL (SLIDER) -->
+    <div class="oscar-content">
+      <div class="oscar-scroll-wrapper">
+
+        <!-- LEFT ARROW -->
+        <button class="rec-arrow rec-arrow-left" id="oscar-prev-btn" aria-label="Scroll left">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <!-- PRODUCTS GO HERE -->
+        <div class="oscar-track" id="oscar-track"></div>
+
+        <!-- RIGHT ARROW -->
+        <button class="rec-arrow rec-arrow-right" id="oscar-next-btn" aria-label="Scroll right">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ================= FOOTER (OPTIONAL) ================= -->
+  <footer class="leez-footer">
+  <!-- TOP SUPPORT BAR (NO subscribe section) -->
+  <div class="leez-footer-top">
+    <div class="leez-footer-top-inner">
+      <div class="support-item">
+        <div class="support-icon"><i class="fa-regular fa-envelope"></i></div>
+        <div class="support-text">
+          <div class="support-title">EMAIL SUPPORT</div>
+          <div class="support-value">help@leez.com</div>
+        </div>
+      </div>
+
+      <div class="support-item">
+        <div class="support-icon"><i class="fa-solid fa-phone"></i></div>
+        <div class="support-text">
+          <div class="support-title">PHONE SUPPORT</div>
+          <div class="support-value">08063020535, 09020416268</div>
+        </div>
+      </div>
+
+      <div class="support-item">
+        <div class="support-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <div class="support-text">
+          <div class="support-title">WHATSAPP</div>
+          <div class="support-value">0907 0038 400, 0809 460 5555</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN FOOTER -->
+  <div class="leez-footer-main">
+    <div class="leez-footer-main-inner">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>ABOUT LEEZ</h4>
+          <a href="storelocator.html">Contact Us</a>
+          <a href="about.html">About Us</a>
+          <a href="#">Careers</a>
+          <a href="blog.html">Our Blog</a>
+          <a href="terms.html">Terms &amp; Conditions</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>PAYMENT</h4>
+          <a href="#">LeezPay</a>
+          <a href="#">Wallet</a>
+          <a href="#">Verve</a>
+          <a href="#">Mastercard</a>
+          <a href="#">Visa</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>BUYING ON LEEZ</h4>
+          <a href="#">Buyer Safety Centre</a>
+          <a href="faq.html">FAQs</a>
+          <a href="#">Delivery</a>
+          <a href="reviews.html">Reviews</a>
+          <a href="#">Bulk Purchase</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>MORE INFO</h4>
+          <a href="#">Site Map</a>
+          <a href="#">Track My Order</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="#">Authentic Items Policy</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>MAKE MONEY ON LEEZ</h4>
+          <a href="#">Become a Leez Affiliate</a>
+          <a href="#">Sell on Leez</a>
+        </div>
+
+        <div class="footer-col footer-col-right">
+          <div class="app-badges">
+            <a class="badge" href="#" aria-label="Download on App Store">
+              <i class="fa-brands fa-apple"></i>
+              <div>
+                <small>Download on</small>
+                <strong>App Store</strong>
+              </div>
+            </a>
+
+            <a class="badge" href="#" aria-label="Download on Google Play">
+              <i class="fa-brands fa-google-play"></i>
+              <div>
+                <small>Download on</small>
+                <strong>Google Play</strong>
+              </div>
+            </a>
+          </div>
+
+          <div class="connect">
+            <h4>CONNECT WITH US</h4>
+            <div class="socials">
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="leez-footer-bottom">
+        <div class="footer-line"></div>
+        <div class="footer-copy">Copyright © 2026 Leez.com. All rights reserved</div>
+        <div class="footer-line"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <script src="script.js"></script>
+
+  <!-- Reveal on scroll -->
+  <script>
+    window.addEventListener('scroll', reveal);
+    function reveal(){
+      const reveals = document.querySelectorAll('.reveal');
+      for(let i = 0; i < reveals.length; i++){
+        const windowHeight = window.innerHeight;
+        const revealTop = reveals[i].getBoundingClientRect().top;
+        const revealPoint = 120;
+        if(revealTop < windowHeight - revealPoint){
+          reveals[i].classList.add('active');
+        }
+      }
+    }
+    reveal();
+
+    
+  </script>
+
+  
+
+</body>
+</html>

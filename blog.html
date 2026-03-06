@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leez Blog</title>
+
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Keep your header so navigation feels consistent -->
+  <div class="sticky-header">
+    <header>
+      <div class="main-header">
+        <div class="header-left">
+          <a href="index.html" class="konga-logo">Leez</a>
+          <a href="#" class="store-locator"><i class="fa-solid fa-location-dot"></i> Store Locator</a>
+        </div>
+
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Search for products, brands and categories..." />
+          <button class="search-btn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <div class="header-right">
+          <a href="login.html" class="login-btn"><i class="fa-regular fa-user"></i> Login / Signup</a>
+          <div class="cart-btn">
+            <i class="fa-solid fa-cart-shopping"></i> My Cart <span class="cart-count">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <div class="all-categories"><i class="fa-solid fa-bars"></i> All Categories</div>
+        <ul class="nav-links">
+          <li>Computers and Accessories</li>
+          <li>Phones and Tablets</li>
+          <li>Electronics</li>
+          <li>Leez Fashion</li>
+          <li>Home and Kitchen</li>
+          <li>Baby, Kids and Toys</li>
+          <li>Beauty, Health & Personal Care</li>
+        </ul>
+      </div>
+    </header>
+  </div>
+
+  <!-- BLOG PAGE (different UI) -->
+  <main class="blog-shell">
+    <div class="blog-crumb">
+      <a href="index.html">Home</a> <span>/</span> <b>Blog</b>
+    </div>
+
+    <!-- Hero -->
+    <section class="blog-hero">
+      <div class="blog-hero-left">
+        <span class="blog-pill">Leez Blog</span>
+        <h1>Stories, reviews & shopping tips</h1>
+        <p>
+          Explore quick guides, product breakdowns, and smart buying tips—all in one place.
+        </p>
+
+        <div class="blog-hero-actions">
+          <a href="#latest" class="blog-btn primary"><i class="fa-regular fa-newspaper"></i> Read latest</a>
+          <a href="index.html" class="blog-btn"><i class="fa-solid fa-bag-shopping"></i> Shop now</a>
+        </div>
+      </div>
+
+      <a class="blog-feature" href="#" aria-label="Featured post">
+        <div class="blog-feature-img" style="background-image:url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1400&q=80');"></div>
+        <div class="blog-feature-body">
+          <div class="blog-meta">Featured • 6 min read</div>
+          <h2>How to choose a smart gadget that lasts</h2>
+          <p>Simple tips to avoid regret-buying and get real value.</p>
+          <span class="blog-read">Read article →</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- Layout -->
+    <section class="blog-layout" id="latest">
+      <!-- Posts -->
+      <div class="blog-posts">
+        <div class="blog-section-title">
+          <h3>Latest posts</h3>
+          <div class="blog-section-sub">Fresh reads from Leez World</div>
+        </div>
+
+        <article class="post-card">
+          <div class="post-thumb" style="background-image:url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span>Phones</span> • <span>4 min read</span> • <span>May 2026</span>
+            </div>
+            <h4>5 things to check before buying a new phone</h4>
+            <p>Battery, display, updates, camera—here’s the quick checklist.</p>
+            <div class="post-tags">
+              <span class="tag">Guide</span>
+              <span class="tag">Buying</span>
+            </div>
+            <a class="post-link" href="#">Read more</a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-thumb" style="background-image:url('https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span>Electronics</span> • <span>5 min read</span> • <span>May 2026</span>
+            </div>
+            <h4>How to spot original accessories vs fake ones</h4>
+            <p>Packaging, serials, build quality, price signals and more.</p>
+            <div class="post-tags">
+              <span class="tag">Safety</span>
+              <span class="tag">Tips</span>
+            </div>
+            <a class="post-link" href="#">Read more</a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-thumb" style="background-image:url('https://images.unsplash.com/photo-1520975958225-6d274a6a7b90?auto=format&fit=crop&w=1200&q=80');"></div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span>Home & Kitchen</span> • <span>3 min read</span> • <span>Apr 2026</span>
+            </div>
+            <h4>Kitchen essentials that make cooking faster</h4>
+            <p>Small upgrades that save time and keep your space organized.</p>
+            <div class="post-tags">
+              <span class="tag">Home</span>
+              <span class="tag">Lifestyle</span>
+            </div>
+            <a class="post-link" href="#">Read more</a>
+          </div>
+        </article>
+
+        <!-- Pagination (mock UI) -->
+        <div class="blog-pagination">
+          <button class="page">1</button>
+          <button class="page">2</button>
+          <button class="page">3</button>
+          <button class="page next">Next →</button>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="blog-side">
+        <div class="side-card">
+          <div class="side-title">Search</div>
+          <div class="side-search">
+            <input placeholder="Search articles..." />
+            <button type="button"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+          <div class="side-hint">Tip: Keep posts short & helpful for best engagement.</div>
+        </div>
+
+        <div class="side-card">
+          <div class="side-title">Categories</div>
+          <div class="side-links">
+            <a href="#">Phones</a>
+            <a href="#">Electronics</a>
+            <a href="#">Computers</a>
+            <a href="#">Fashion</a>
+            <a href="#">Home & Kitchen</a>
+          </div>
+        </div>
+
+        <div class="side-card newsletter">
+          <div class="side-title">Newsletter</div>
+          <p>Get deal alerts, buying tips, and new drops.</p>
+          <input class="news-input" placeholder="Email address" />
+          <button class="news-btn" type="button">Subscribe</button>
+          <small>No spam. Unsubscribe anytime.</small>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="script.js"></script>
+</body>
+</html>

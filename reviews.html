@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Reviews</title>
+    <link rel="stylesheet" href="reviews.css">
+</head>
+<body>
+    <div class="container">
+        <header class="fade-in">
+            <h1>What Our Clients Say</h1>
+            <p class="subtitle">Real feedback from real customers</p>
+        </header>
+
+        <div class="stats-section fade-in">
+            <div class="stat-card">
+                <h3>4.8</h3>
+                <p>Average Rating</p>
+                <div class="stars">★★★★★</div>
+            </div>
+            <div class="stat-card">
+                <h3 id="totalReviewsCount">0</h3>
+                <p>Total Reviews</p>
+            </div>
+            <div class="stat-card">
+                <h3>98%</h3>
+                <p>Satisfaction Rate</p>
+            </div>
+        </div>
+
+        <div class="filter-section fade-in">
+            <button class="filter-btn active" data-filter="all">All Reviews</button>
+            <button class="filter-btn" data-filter="5">5 Stars</button>
+            <button class="filter-btn" data-filter="4">4 Stars</button>
+            <button class="filter-btn" data-filter="3">3 Stars</button>
+        </div>
+
+        <div class="reviews-grid" id="reviewsGrid">
+            <div class="review-card" data-rating="5">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <div class="avatar">JD</div>
+                        <div>
+                            <h3>John Doe</h3>
+                            <p class="review-date">January 15, 2026</p>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <p class="review-text">Absolutely fantastic service! The team went above and beyond to ensure I was satisfied. The quality of work exceeded my expectations, and the customer support was exceptional throughout the entire process.</p>
+                <div class="review-footer">
+                    <div class="verified-badge">✓ Verified Purchase</div>
+                    <button class="delete-btn" title="Delete review">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="review-card" data-rating="5">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <div class="avatar">SM</div>
+                        <div>
+                            <h3>Sarah Martinez</h3>
+                            <p class="review-date">January 28, 2026</p>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <p class="review-text">I've been a customer for over two years now, and I can't imagine going anywhere else. The consistency in quality and the attention to detail is remarkable. Highly recommend to anyone looking for top-notch service!</p>
+                <div class="review-footer">
+                    <div class="verified-badge">✓ Verified Purchase</div>
+                    <button class="delete-btn" title="Delete review">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="review-card" data-rating="5">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <div class="avatar">EP</div>
+                        <div>
+                            <h3>Emily Parker</h3>
+                            <p class="review-date">February 8, 2026</p>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <p class="review-text">Exceptional! From start to finish, everything was perfect. The staff was knowledgeable, friendly, and really took the time to understand my needs. I'm thoroughly impressed and will be recommending to all my friends.</p>
+                <div class="review-footer">
+                    <div class="verified-badge">✓ Verified Purchase</div>
+                    <button class="delete-btn" title="Delete review">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="review-card" data-rating="4">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <div class="avatar">RJ</div>
+                        <div>
+                            <h3>Robert Johnson</h3>
+                            <p class="review-date">February 10, 2026</p>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★☆</div>
+                </div>
+                <p class="review-text">Very satisfied with my purchase. The product quality is excellent and the customer service team was helpful when I had questions. Just wish the pricing was a bit more competitive.</p>
+                <div class="review-footer">
+                    <div class="verified-badge">✓ Verified Purchase</div>
+                    <button class="delete-btn" title="Delete review">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="review-card" data-rating="5">
+                <div class="review-header">
+                    <div class="reviewer-info">
+                        <div class="avatar">LT</div>
+                        <div>
+                            <h3>Lisa Thompson</h3>
+                            <p class="review-date">February 11, 2026</p>
+                        </div>
+                    </div>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <p class="review-text">Best decision I made this year! The entire experience was seamless. They truly care about their customers and it shows in every interaction. Can't thank them enough for their outstanding service.</p>
+                <div class="review-footer">
+                    <div class="verified-badge">✓ Verified Purchase</div>
+                    <button class="delete-btn" title="Delete review">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="load-more-section fade-in">
+            <p class="more-reviews-text">...and many more satisfied customers!</p>
+        </div>
+
+        <div class="write-review-section fade-in">
+            <h2>Share Your Experience</h2>
+            <button id="writeReviewBtn" class="btn-primary">Write a Review</button>
+        </div>
+    </div>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2>Write Your Review</h2>
+            <form id="reviewForm">
+                <div class="form-group">
+                    <label for="reviewerName">Your Name *</label>
+                    <input type="text" id="reviewerName" required placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label>Rating *</label>
+                    <div class="star-rating">
+                        <span>☆</span>
+                        <span>☆</span>
+                        <span>☆</span>
+                        <span>☆</span>
+                        <span>☆</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewText">Your Review *</label>
+                    <textarea id="reviewText" required rows="6" placeholder="Share your experience with us..."></textarea>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Submit Review</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Cart - Leez</title>
+
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header (same structure as index) -->
+  <div class="sticky-header">
+    <header>
+      <div class="top-bar">
+        <a href="#"><img src="images/Screenshot 2026-02-17 232032.png" alt="" class="top-icon"></a>
+        <a href="#"><img src="images/gcp-fast_b_can_you_recreate_thi.jpeg" alt="" class="top-icon"></a>
+        <a href="#"><img src="images/corporate leex.png" alt="" class="top-icon"></a>
+        <a href="#"><img src="images/health.jpeg" alt="" class="top-icon iconhealth"></a>
+        <a href="#"><img src="images/logistics.png" alt="" class="top-icon"></a>
+        <a href="#"><img src="images/groceries.png" alt="" class="top-icon"></a>
+        <a href="#"><img src="images/tv (2).png" alt="" class="top-icon iconnow"></a>
+        <a href="#"><img src="images/now2.jpeg" alt="" class="top-icon icontv"></a>
+      </div>
+
+      <div class="main-header">
+        <div class="header-left">
+          <a href="index.html" class="konga-logo">Leez</a>
+          <a href="#" class="store-locator"><i class="fa-solid fa-location-dot"></i> Store Locator</a>
+        </div>
+
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Search for products, brands and categories..." />
+          <button class="search-btn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <div class="header-right">
+          <a href="login.html" class="login-btn"><i class="fa-regular fa-user"></i> Login / Signup</a>
+          <div class="cart-btn">
+            <i class="fa-solid fa-cart-shopping"></i> My Cart <span class="cart-count">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <div class="all-categories"><i class="fa-solid fa-bars"></i> All Categories</div>
+        <ul class="nav-links">
+          <li>Computers and Accessories</li>
+          <li>Phones and Tablets</li>
+          <li>Electronics</li>
+          <li>Leez Fashion</li>
+          <li>Home and Kitchen</li>
+          <li>Baby, Kids and Toys</li>
+          <li>Beauty, Health & Personal Care</li>
+        </ul>
+      </div>
+    </header>
+  </div>
+
+  <!-- Cart page -->
+  <main class="cart-page-wrap" id="cartPage">
+    <div class="cart-breadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <span class="active">My Cart</span>
+    </div>
+
+    <div class="cart-layout">
+      <section class="cart-items">
+        <div class="cart-title-row">
+          <h2>Shopping Cart</h2>
+          <button class="cart-clear-btn" id="clearCartBtn">Clear cart</button>
+        </div>
+
+        <div id="cartItems"></div>
+      </section>
+
+      <aside class="cart-summary">
+        <h3>Order Summary</h3>
+        <div class="summary-box" id="cartSummary"></div>
+        <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+        <a class="continue-link" href="index.html">← Continue shopping</a>
+      </aside>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+  fetch("footer.html")
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById("site-footer").innerHTML = html;
+    });
+</script>
+
+  <div id="site-footer"></div>
+</body>
+</html>

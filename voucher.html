@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voucher - Leez</title>
+
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <div class="sticky-header">
+    <header>
+      <div class="main-header">
+        <div class="header-left">
+          <a href="index.html" class="konga-logo">Leez</a>
+          <a href="#" class="store-locator"><i class="fa-solid fa-location-dot"></i> Store Locator</a>
+        </div>
+
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Search for products, brands and categories..." />
+          <button class="search-btn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <div class="header-right">
+          <a href="login.html" class="login-btn"><i class="fa-regular fa-user"></i> Login / Signup</a>
+          <div class="cart-btn">
+            <i class="fa-solid fa-cart-shopping"></i> My Cart <span class="cart-count">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <div class="all-categories"><i class="fa-solid fa-bars"></i> All Categories</div>
+        <ul class="nav-links">
+          <li>Computers and Accessories</li>
+          <li>Phones and Tablets</li>
+          <li>Electronics</li>
+          <li>Leez Fashion</li>
+          <li>Home and Kitchen</li>
+          <li>Baby, Kids and Toys</li>
+          <li>Beauty, Health & Personal Care</li>
+        </ul>
+      </div>
+    </header>
+  </div>
+
+  <main class="voucher-wrap" id="voucherPage">
+    <div class="voucher-crumb">
+      <a href="index.html">Home</a> <span>/</span> <b>Voucher</b>
+    </div>
+
+    <div class="voucher-head">
+      <div>
+        <h2>Voucher Center</h2>
+        <div class="voucher-sub" id="voucherSub">—</div>
+      </div>
+
+      <div class="voucher-tabs" id="voucherTabs">
+        <button class="tab active" data-tab="available">Available</button>
+        <button class="tab" data-tab="used">Used</button>
+      </div>
+    </div>
+
+    <div class="voucher-grid" id="voucherGrid"></div>
+
+    <div class="voucher-empty" id="voucherEmpty" style="display:none;">
+      <h3>No vouchers here</h3>
+      <p>Place an order using a voucher and it will appear in “Used”.</p>
+      <a href="index.html">Continue shopping</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="script.js"></script>
+</body>
+</html>

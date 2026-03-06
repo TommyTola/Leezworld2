@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Leez Shopping</title>
+    
+    <!-- FontAwesome & EmailJS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #ed5401; /* Leez Orange */
+            --dark: #1a1a1a;
+            --gray: #777;
+            --light: #f4f6f8;
+            --white: #ffffff;
+            --shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background-color: var(--light);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- CONTAINER (Split Screen) --- */
+        .auth-container {
+            display: flex;
+            background: var(--white);
+            width: 100%;
+            max-width: 900px;
+            height: 600px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        /* --- LEFT SIDE (Image) --- */
+        .auth-visual {
+            flex: 1;
+            background: url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+            color: white;
+        }
+
+        .auth-visual::before {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(237, 84, 1, 0.9), rgba(0,0,0,0.2));
+        }
+
+        .visual-content { position: relative; z-index: 2; animation: slideUp 1s ease; }
+        .visual-content h2 { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+        .visual-content p { font-size: 14px; opacity: 0.9; }
+
+        /* --- RIGHT SIDE (Forms) --- */
+        .auth-forms {
+            flex: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* LOGO */
+        .brand-logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        /* HEADINGS */
+        h3 { font-size: 24px; color: var(--dark); margin-bottom: 5px; }
+        .subtitle { color: var(--gray); font-size: 14px; margin-bottom: 30px; display: block; }
+
+        /* INPUTS */
+        .input-group { position: relative; margin-bottom: 20px; }
+        
+        .input-group i {
+            position: absolute; left: 15px; top: 50%; transform: translateY(-50%);
+            color: #aaa; transition: 0.3s;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 15px 14px 45px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.3s;
+            outline: none;
+        }
+
+        .input-group input:focus { border-color: var(--primary); background: #fffaf7; }
+        .input-group input:focus + i { color: var(--primary); }
+
+        /* BUTTONS */
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(237, 84, 1, 0.3);
+        }
+        .btn:hover { background: #d14900; transform: translateY(-2px); }
+        .btn:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+
+        /* LINKS */
+        .switch-text {
+            text-align: center; margin-top: 20px; font-size: 13px; color: var(--gray);
+        }
+        .switch-text span {
+            color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: underline;
+        }
+
+        /* VIEWS & ANIMATIONS */
+        .view-section { display: none; animation: fadeIn 0.5s ease; }
+        .view-section.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* TOAST NOTIFICATION */
+        .toast {
+            position: absolute; top: 20px; right: 20px;
+            background: #333; color: white; padding: 12px 20px;
+            border-radius: 8px; font-size: 13px;
+            transform: translateY(-50px); opacity: 0; transition: 0.4s;
+            display: flex; align-items: center; gap: 10px;
+            z-index: 100;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        .toast.error { border-left: 4px solid red; }
+        .toast.success { border-left: 4px solid #00c851; }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .auth-visual { display: none; }
+            .auth-container { height: auto; max-width: 450px; }
+            .auth-forms { padding: 40px 30px; }
+        }
+
+
+
+        .form-error{
+         min-height: 18px;
+         margin-top: 12px;
+         font-size: 13px;
+         color: #d32f2f;
+         font-weight: 600;
+         }
+
+      .shake{
+      animation: shake 0.35s ease;
+      }
+
+    @keyframes shake{
+    0%{ transform: translateX(0); }
+    25%{ transform: translateX(-6px); }
+    50%{ transform: translateX(6px); }
+    5%{ transform: translateX(-4px); }
+    100%{ transform: translateX(0); }
+     }
+
+.input-error{
+  border-color: #d32f2f !important;
+  background: #fff5f5 !important;
+}
+
+
+
+
+    </style>
+</head>
+<body>
+
+    <!-- NOTIFICATION TOAST -->
+    <div id="toast" class="toast"><i class="fas fa-info-circle"></i> <span id="toast-msg">Message</span></div>
+
+    <div class="auth-container">
+        
+        <!-- LEFT SIDE (Visual) -->
+        <div class="auth-visual">
+            <div class="visual-content">
+                <h2>Welcome to Leez</h2>
+                <p>The best place to shop for electronics, fashion, and more. Join thousands of happy customers today.</p>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE (Forms) -->
+        <div class="auth-forms">
+            <a href="index.html" class="brand-logo">Leez</a>
+
+            <!-- 1. LOGIN VIEW -->
+            <div id="view-login" class="view-section active">
+                <h3>Welcome Back</h3>
+                <span class="subtitle">Please enter your details to sign in.</span>
+
+                <div class="input-group">
+                    <input type="email" id="login-email" placeholder="Email Address">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="login-password" placeholder="Password">
+                    <i class="fas fa-lock"></i>
+                </div>
+
+                <button class="btn" onclick="login()">Sign In</button>
+                <p id="login-error" class="form-error"></p>
+                
+                <p class="switch-text">
+                    Don't have an account? <span onclick="switchView('view-signup')">Sign Up</span>
+                </p>
+            </div>
+
+            <!-- 2. SIGNUP VIEW -->
+            <div id="view-signup" class="view-section">
+                <h3>Create Account</h3>
+                <span class="subtitle">Join Leez for free today.</span>
+
+                <div class="input-group">
+                    <input type="text" id="reg-username" placeholder="Full Name">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="reg-email" placeholder="Email Address">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="reg-password" placeholder="Create Password">
+                    <i class="fas fa-lock"></i>
+                </div>
+
+                <button class="btn" id="signupBtn" onclick="processSignup()">Sign Up & Verify</button>
+
+                <p class="switch-text">
+                    Already have an account? <span onclick="switchView('view-login')">Sign In</span>
+                </p>
+            </div>
+
+            <!-- 3. OTP VIEW -->
+            <div id="view-otp" class="view-section" style="text-align:center;">
+                <i class="fas fa-envelope-open-text" style="font-size: 50px; color:var(--primary); margin-bottom:20px;"></i>
+                <h3>Verify Email</h3>
+                <span class="subtitle">We sent a 4-digit code to <b id="display-email" style="color:var(--primary)"></b></span>
+
+                <div class="input-group">
+                    <input type="number" id="otp-input" placeholder="Enter Code (e.g. 1234)" style="text-align:center; letter-spacing: 5px; font-size: 18px; font-weight:bold;">
+                </div>
+
+                <button class="btn" onclick="verifyOTP()">Verify Code</button>
+                <p class="switch-text"><span onclick="switchView('view-signup')">Wrong email? Go back</span></p>
+            </div>
+
+            <!-- 4. DASHBOARD (SUCCESS) -->
+            <div id="view-dashboard" class="view-section" style="text-align:center;">
+                <i class="fas fa-check-circle" style="font-size: 60px; color:#00c851; margin-bottom:20px;"></i>
+                <h3>Login Successful!</h3>
+                <span class="subtitle">Welcome, <b id="user-name" style="color:var(--primary)">User</b></span>
+                
+                <button class="btn" onclick="window.location.href='index.html'">Go to Shop</button>
+                <button class="btn" onclick="logout()" style="background:#333; margin-top:10px;">Log Out</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- YOUR CREDENTIALS ---
+        const PUBLIC_KEY = "r6MNHzYWMsVxLSPCt";
+        const SERVICE_ID = "service_92i8tdx";
+        const TEMPLATE_ID = "template_dxvj9u9";
+
+        (function() { emailjs.init(PUBLIC_KEY); })();
+
+        let generatedOTP = null;
+        let tempUser = {};
+
+        // --- UI UTILS ---
+        function switchView(id) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        function showToast(msg, type = 'success') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+            toast.className = `toast show ${type}`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // --- SIGNUP PROCESS ---
+        function processSignup() {
+            const username = document.getElementById('reg-username').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const btn = document.getElementById('signupBtn');
+
+            if (!username || !email || !password) {
+                showToast("Please fill in all fields", "error"); return;
+            }
+
+            if (localStorage.getItem(email)) {
+                showToast("User already exists! Please Login", "error"); return;
+            }
+
+            // Generate OTP
+            generatedOTP = Math.floor(1000 + Math.random() * 9000);
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            btn.disabled = true;
+
+            const params = { to_name: username, email: email, passcode: generatedOTP };
+
+            emailjs.send(SERVICE_ID, TEMPLATE_ID, params)
+                .then(() => {
+                    tempUser = { username, email, password };
+                    document.getElementById('display-email').innerText = email;
+                    switchView('view-otp');
+                    btn.innerText = "Sign Up & Verify";
+                    btn.disabled = false;
+                    showToast("Code sent to email!");
+                }, (err) => {
+                    showToast("Email failed. Check console.", "error");
+                    console.error(err);
+                    btn.innerText = "Sign Up & Verify";
+                    btn.disabled = false;
+                });
+        }
+
+        
+    function verifyOTP() {
+  const input = document.getElementById('otp-input').value;
+
+  if (parseInt(input) === generatedOTP) {
+    const userData = {
+    username: tempUser.username,
+    email: tempUser.email,
+    password: tempUser.password,
+    createdAt: new Date().toISOString(),     // ✅ account created time
+    lastLoginAt: new Date().toISOString()    // ✅ first login time
+};
+
+    // Save user record (so they can log in later)
+    localStorage.setItem(userData.email, JSON.stringify(userData));
+
+    // Save current session (so header changes to "My Account")
+    localStorage.setItem("leez_user", JSON.stringify(userData));
+
+    alert("Account Created! Redirecting...");
+    window.location.href = "index.html"; // ✅ go home
+  } else {
+    document.getElementById('otp-error').innerText = "Wrong Code.";
+  }
+}
+
+
+
+function login() {
+  const emailEl = document.getElementById('login-email');
+  const passEl = document.getElementById('login-password');
+  const errorEl = document.getElementById('login-error');
+  const boxToShake = document.querySelector('.auth-container') || document.querySelector('.card') || document.body;
+
+  // clear previous UI errors
+  if (errorEl) errorEl.textContent = "";
+  emailEl.classList.remove("input-error");
+  passEl.classList.remove("input-error");
+  boxToShake.classList.remove("shake");
+
+  const email = (emailEl.value || "").trim();
+  const password = (passEl.value || "").trim();
+
+  // basic validation
+  if (!email || !password) {
+    if (!email) emailEl.classList.add("input-error");
+    if (!password) passEl.classList.add("input-error");
+
+    if (errorEl) errorEl.textContent = "Please enter your email and password.";
+    if (typeof showToast === "function") showToast("Please enter your email and password.", "error");
+
+    boxToShake.classList.add("shake");
+    return;
+  }
+
+  // Try exact email key first, then lowercase key (more professional)
+  const storedUser = localStorage.getItem(email) || localStorage.getItem(email.toLowerCase());
+
+  if (!storedUser) {
+    emailEl.classList.add("input-error");
+    if (errorEl) errorEl.textContent = "Account not found. Please Sign Up.";
+    if (typeof showToast === "function") showToast("Account not found. Please Sign Up.", "error");
+
+    boxToShake.classList.add("shake");
+    return;
+  }
+
+  const userData = JSON.parse(storedUser);
+
+  if (userData.password !== password) {
+    passEl.classList.add("input-error");
+    if (errorEl) errorEl.textContent = "Incorrect password. Please try again.";
+    if (typeof showToast === "function") showToast("Incorrect password. Please try again.", "error");
+
+    boxToShake.classList.add("shake");
+    return;
+  }
+
+  // success: update last login time + save session
+  userData.lastLoginAt = new Date().toISOString();
+  localStorage.setItem(userData.email, JSON.stringify(userData));
+  localStorage.setItem("leez_user", JSON.stringify(userData));
+
+  if (typeof showToast === "function") showToast("Login successful.", "success");
+
+  setTimeout(() => {
+    window.location.href = "index.html";
+  }, 600);
+}
+
+        // --- LOGOUT ---
+        function logout() {
+            switchView('view-login');
+            document.getElementById('login-email').value = "";
+            document.getElementById('login-password').value = "";
+            showToast("Logged out successfully");
+        }
+
+
+    
+    </script>
+
+    
+
+</body>
+</html>

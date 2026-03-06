@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wishlist - Leez</title>
+
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header (same as your pages; top-bar already hidden by CSS) -->
+  <div class="sticky-header">
+    <header>
+      <div class="main-header">
+        <div class="header-left">
+          <a href="index.html" class="konga-logo">Leez</a>
+          <a href="#" class="store-locator"><i class="fa-solid fa-location-dot"></i> Store Locator</a>
+        </div>
+
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Search for products, brands and categories..." />
+          <button class="search-btn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+
+        <div class="header-right">
+          <a href="login.html" class="login-btn"><i class="fa-regular fa-user"></i> Login / Signup</a>
+          <div class="cart-btn">
+            <i class="fa-solid fa-cart-shopping"></i> My Cart <span class="cart-count">0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-bar">
+        <div class="all-categories"><i class="fa-solid fa-bars"></i> All Categories</div>
+        <ul class="nav-links">
+          <li>Computers and Accessories</li>
+          <li>Phones and Tablets</li>
+          <li>Electronics</li>
+          <li>Leez Fashion</li>
+          <li>Home and Kitchen</li>
+          <li>Baby, Kids and Toys</li>
+          <li>Beauty, Health & Personal Care</li>
+        </ul>
+      </div>
+    </header>
+  </div>
+
+  <main class="wishlist-wrap">
+    <div class="wishlist-crumb">
+      <a href="index.html">Home</a> <span>/</span> <b>Wishlist</b>
+    </div>
+
+    <div class="wishlist-head">
+      <div>
+        <h2>My Wishlist</h2>
+        <div class="wishlist-sub" id="wlCount">0 items</div>
+      </div>
+
+      <div class="wishlist-tools">
+        <input class="wl-search" id="wlSearch" placeholder="Search wishlist..." />
+        <select class="wl-sort" id="wlSort">
+          <option value="default">Sort: Recommended</option>
+          <option value="nameAZ">Name: A → Z</option>
+          <option value="priceLow">Price: Low → High</option>
+          <option value="priceHigh">Price: High → Low</option>
+        </select>
+        <button class="wl-btn danger" id="wlClear"><i class="fa-solid fa-trash"></i> Clear</button>
+      </div>
+    </div>
+
+    <div class="deals-container" id="wishlistGrid"></div>
+
+    <div class="wl-empty" id="wlEmpty" style="display:none;">
+      <h3>No items in your wishlist</h3>
+      <p>Add items by clicking the heart icon on products.</p>
+      <a href="index.html">Continue shopping</a>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <script src="script.js"></script>
+</body>
+</html>
